@@ -1,14 +1,14 @@
-﻿import { motion } from 'motion/react';
+import { motion } from 'motion/react';
 import { ExternalLink, ShoppingCart, Smartphone, Globe, Zap } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { allProducts } from '../data/templates';
 
 const webProducts = allProducts.filter((product) =>
-  ['dating', 'letgo', 'sahibinden', 'generic', 'corporate', 'service', 'food'].includes(product.templateType)
+  ['dating', 'letgo', 'sahibinden', 'generic', 'corporate', 'service', 'media', 'food', 'saas', 'wordpress', 'seo_design', 'nocode', 'react_template', 'ecommerce_system', 'startup'].includes(product.templateType)
 );
-const mobileProducts = allProducts.filter((product) => product.templateType.startsWith('mobile_'));
-const integrationProducts = allProducts.filter((product) => product.templateType === 'integration');
+const mobileProducts = allProducts.filter((product) => product.templateType.startsWith('mobile_') || ['flutter_app', 'fintech'].includes(product.templateType));
+const integrationProducts = allProducts.filter((product) => ['integration', 'ai_script', 'automation', 'bot'].includes(product.templateType));
 
 export default function Marketplace() {
   const [activeTab, setActiveTab] = useState<'web' | 'mobile' | 'integration'>('web');
@@ -79,21 +79,21 @@ export default function Marketplace() {
                 activeTab === 'integration' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              <Zap size={16} /> Entegrasyonlar
+              <Zap size={16} /> Yapay Zeka & Entegrasyon
             </button>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
           {currentProducts.map((product, index) => (
             <motion.div
               key={product.id}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.05 }}
-              className="group overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm transition hover:shadow-xl"
+              className="group flex flex-col overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm transition hover:shadow-xl"
             >
-              <div className="relative h-56 overflow-hidden">
+              <div className="relative h-56 shrink-0 overflow-hidden">
                 <img
                   src={product.image}
                   alt={product.title}
@@ -101,20 +101,22 @@ export default function Marketplace() {
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
-              <div className="p-6 flex flex-col h-full">
-                <span className="inline-flex items-center justify-center rounded-full bg-blue-50 text-blue-700 text-xs font-semibold px-3 py-1 mb-4">
-                  {product.category}
-                </span>
-                <h3 className="text-xl font-bold text-slate-900 mb-3 leading-tight">{product.title}</h3>
-                <p className="text-slate-600 text-sm mb-6 flex-grow">{product.description}</p>
-                <div className="flex items-center justify-between gap-3">
+              <div className="p-6 flex flex-col flex-1">
+                <div className="mb-4">
+                  <span className="inline-flex items-center justify-center rounded-full bg-blue-50 text-blue-700 text-xs font-semibold px-3 py-1">
+                    {product.category}
+                  </span>
+                </div>
+                <h3 className="text-xl font-bold text-slate-900 mb-3 leading-tight line-clamp-2" title={product.title}>{product.title}</h3>
+                <p className="text-slate-600 text-sm mb-6 flex-1 line-clamp-3" title={product.description}>{product.description}</p>
+                <div className="flex items-center justify-between gap-3 shrink-0 pt-4 border-t border-slate-100">
                   <Link
                     to={`/${product.slug}`}
-                    className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-700 transition"
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-700 transition shadow-sm"
                   >
                     <ExternalLink size={16} /> Demoyu Gör
                   </Link>
-                  <span className="text-lg font-bold text-slate-900">{product.price}</span>
+                  <span className="text-xl font-bold text-slate-900 bg-slate-50 px-3 py-2 rounded-xl">{product.price}</span>
                 </div>
               </div>
             </motion.div>

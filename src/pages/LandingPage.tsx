@@ -4,6 +4,7 @@ import Hero from '../components/Hero';
 import PricingBanner from '../components/PricingBanner';
 import Services from '../components/Services';
 import Marketplace from '../components/Marketplace';
+import FAQ from '../components/FAQ';
 import Contact from '../components/Contact';
 import Footer from '../components/Footer';
 
@@ -44,6 +45,7 @@ export default function LandingPage() {
           <PricingBanner />
           <Services />
           <Marketplace />
+          <FAQ />
           <Contact />
           <Footer />
         </div>
